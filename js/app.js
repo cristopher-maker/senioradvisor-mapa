@@ -160,6 +160,9 @@
 
     var fill = $('wizard-progress-fill');
     if (fill) fill.style.width = Math.round((stateUI.currentStep / TOTAL_STEPS) * 100) + '%';
+
+    var fin = $('financiamiento');
+    if (fin) fin.hidden = stateUI.currentStep < TOTAL_STEPS;
   }
 
   function setStep(step) {
