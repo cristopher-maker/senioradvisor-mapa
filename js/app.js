@@ -126,7 +126,7 @@
     var loc = DATA.getLocation(s.region, s.comuna);
     var items = [];
     if (stateUI.currentStep > 1) {
-      items.push(s.mode === 'res' ? 'Residencia' : 'Cuidado en casa');
+      items.push(s.mode === 'res' ? 'Residencias' : 'Cuidado a Domicilio');
     }
     if (stateUI.currentStep > 2) {
       items.push(DATA.DEP_LABEL[s.dep]);
@@ -247,7 +247,7 @@
 
       optsHtml += '<article class="opt-card-clean' + (o.key === planKey ? ' is-selected' : '') + '">'
         + '<div>'
-        + '<div class="opt-title">' + (o.key === 'res' ? 'Residencia' : 'Cuidado en casa') + '</div>'
+        + '<div class="opt-title">' + (o.key === 'res' ? 'Residencias' : 'Cuidado a Domicilio') + '</div>'
         + '<div class="opt-kicker">' + (o.v.isExact ? 'Precio mensual ingresado' : (o.v.isReal ? '* Precios reales publicados en senioradvisor.cl *' : '* Precio mensual referencial *')) + '</div>'
         + '<div class="opt-big-range">' + mainPrice + '</div>'
         + '<p class="opt-desc">' + desc + '</p>'
@@ -403,7 +403,7 @@
     // Desglose de financiamiento
     var fundHtml = ''
       + '<div class="kv-featured">'
-      + '<span class="kv-featured-label">* Costo mensual (' + (planKey === 'res' ? 'residencia' : 'en casa') + ') *</span>'
+      + '<span class="kv-featured-label">* Costo mensual (' + (planKey === 'res' ? 'residencia' : 'cuidado a domicilio') + ') *</span>'
       + '<b class="kv-featured-val">' + (hasResult ? Calc.clp(plan.mid) : '—') + '</b>'
       + '</div>'
       + '<div class="kv"><span>Ingresos de tu familiar</span><b>− ' + Calc.clp(funding.income) + '</b></div>'
