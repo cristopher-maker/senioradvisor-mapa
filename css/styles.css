@@ -1459,6 +1459,12 @@ input[type="text"],
   color: var(--warn);
 }
 
+.status.info {
+  background: #DFF7FC;
+  border: 1px solid #AEE8F5;
+  color: #0B5E73;
+}
+
 .runway-wrap {
   margin-top: 12px;
   padding: 12px 14px;

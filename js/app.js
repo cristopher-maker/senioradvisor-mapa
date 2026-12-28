@@ -160,9 +160,6 @@
 
     var fill = $('wizard-progress-fill');
     if (fill) fill.style.width = Math.round((stateUI.currentStep / TOTAL_STEPS) * 100) + '%';
-
-    var fin = $('financiamiento');
-    if (fin) fin.hidden = stateUI.currentStep < TOTAL_STEPS;
   }
 
   function setStep(step) {
@@ -170,6 +167,7 @@
     var direction = next < stateUI.currentStep ? 'back' : 'next';
     stateUI.currentStep = next;
     updateStepVisibility(direction);
+    render();
     var card = document.querySelector('.card-estimate');
     if (card) {
       var rect = card.getBoundingClientRect();
@@ -400,22 +398,28 @@
       budgetBox.innerHTML = '';
     }
 
+    var hasResult = stateUI.currentStep >= TOTAL_STEPS;
+
     // Desglose de financiamiento
     var fundHtml = ''
       + '<div class="kv-featured">'
       + '<span class="kv-featured-label">* Costo mensual (' + (planKey === 'res' ? 'residencia' : 'en casa') + ') *</span>'
-      + '<b class="kv-featured-val">' + Calc.clp(plan.mid) + '</b>'
+      + '<b class="kv-featured-val">' + (hasResult ? Calc.clp(plan.mid) : '—') + '</b>'
       + '</div>'
       + '<div class="kv"><span>Ingresos de tu familiar</span><b>− ' + Calc.clp(funding.income) + '</b></div>'
-      + '<div class="kv"><span>Queda por cubrir</span><b>' + Calc.clp(funding.gap) + '</b></div>'
+      + '<div class="kv"><span>Queda por cubrir</span><b>' + (hasResult ? Calc.clp(funding.gap) : '—') + '</b></div>'
       + '<div class="kv"><span>Aportes de la familia</span><b>− ' + Calc.clp(funding.famSum) + '</b></div>'
-      + '<div class="kv"><span>' + (funding.remaining > 0 ? 'Falta cada mes' : 'Cubierto, sobran') + '</span><b>' + Calc.clp(Math.abs(funding.remaining)) + '</b></div>'
-      + '<div class="kv"><span>Total anual por cubrir</span><b>' + Calc.clp(funding.annualGap) + '</b></div>';
+      + '<div class="kv"><span>' + (hasResult ? (funding.remaining > 0 ? 'Falta cada mes' : 'Cubierto, sobran') : 'Saldo mensual') + '</span><b>' + (hasResult ? Calc.clp(Math.abs(funding.remaining)) : '—') + '</b></div>'
+      + '<div class="kv"><span>Total anual por cubrir</span><b>' + (hasResult ? Calc.clp(funding.annualGap) : '—') + '</b></div>';
     $('r-fund').innerHTML = fundHtml;
 
     var st = $('r-status');
     var runwayWrap = $('r-runway-wrap');
-    if (funding.gap === 0) {
+    if (!hasResult) {
+      st.textContent = 'Completa los pasos de arriba para calcular el costo mensual y ver cuánto falta por cubrir.';
+      st.className = 'status info';
+      runwayWrap.hidden = true;
+    } else if (funding.gap === 0) {
       st.textContent = 'Los ingresos de tu familiar cubren el costo estimado.';
       st.className = 'status ok';
       runwayWrap.hidden = true;
