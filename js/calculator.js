@@ -156,7 +156,7 @@ window.SeniorAdvisor.Calc = (function (DATA) {
       'Escenario planificado (' + planName + '): ' + clp(planMid) + ' / mes',
       state.budget > 0 ? 'Presupuesto disponible: ' + clp(state.budget) + ' / mes' : null,
       'Ingresos de la persona mayor: ' + clp(funding.income) + ' / mes',
-      'Por cubrir entre la familia: ' + clp(funding.gap) + ' / mes'
+      'Por cubrir con la red de apoyo: ' + clp(funding.gap) + ' / mes'
     ].filter(Boolean);
 
     return lines.join('\n');

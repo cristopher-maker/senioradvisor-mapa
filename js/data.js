@@ -230,11 +230,11 @@ window.SeniorAdvisor.DATA = {
     },
     {
       q: '¿Qué incluye normalmente una residencia frente al cuidado en casa?',
-      a: 'Una residencia suele incluir alojamiento, alimentación, aseo, lavado y supervisión 24/7. En el cuidado en casa, además del sueldo o tarifa de la cuidadora, la familia sigue cubriendo alimentación, cuentas básicas, insumos y reemplazos.'
+      a: 'Una residencia suele incluir alojamiento, alimentación, aseo, lavado y supervisión 24/7. En el cuidado a domicilio, además del sueldo o tarifa de la cuidadora, la red de apoyo sigue cubriendo alimentación, cuentas básicas, insumos y reemplazos.'
     },
     {
       q: '¿Cómo se aplica la PGU en el cálculo?',
-      a: 'Si tu familiar recibe la Pensión Garantizada Universal (PGU), puedes mantener el monto referencial o ajustarlo al tramo vigente en ChileAtiende. Se suma a su pensión base y otros ingresos para calcular el monto real que debe cubrir la familia.'
+      a: 'Si la persona mayor recibe la Pensión Garantizada Universal (PGU), puedes mantener el monto referencial o ajustarlo al tramo vigente en ChileAtiende. Se suma a su pensión base y otros ingresos para calcular el monto real que debe cubrir su red de apoyo.'
     },
     {
       q: '¿Se guarda o envía la información que ingreso?',

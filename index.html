@@ -4,20 +4,20 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <title>Cotizador SeniorAdvisor · Residencias vs Cuidado en Casa</title>
-  <meta name="description" content="Calcula y compara el costo mensual de una residencia para adultos mayores frente al cuidado en casa en Chile, descontando pensión, PGU y aportes familiares.">
+  <meta name="description" content="Calcula el costo mensual de una residencia para adultos mayores o de cuidado a domicilio en Chile, descontando pensión, PGU y aportes de la red de apoyo.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
-  <link rel="stylesheet" href="css/tokens.css?v=25">
-  <link rel="stylesheet" href="css/styles.css?v=25">
+  <link rel="stylesheet" href="css/tokens.css?v=26">
+  <link rel="stylesheet" href="css/styles.css?v=26">
 </head>
 <body>
   <section class="hero">
     <div class="container hero-inner">
-      <div class="eyebrow-pill">Planificador familiar de costos · Chile</div>
-      <h1>¿Cuánto cuesta el cuidado de tu familiar?</h1>
+      <div class="eyebrow-pill">Planificador de costos · Chile</div>
+      <h1>¿Cuánto cuesta el cuidado?</h1>
       <p class="hero-lead">
-        Estima el costo de una residencia o de cuidado en casa, descuenta la pensión o PGU y organiza cuánto aporta cada familiar.
+        Estima el costo de una residencia o de cuidado a domicilio, descuenta la pensión o PGU y organiza cuánto aporta la red de apoyo.
       </p>
     </div>
   </section>
@@ -79,7 +79,7 @@
         <div class="wiz-pane" data-step-panel="2" hidden>
           <div class="wiz-question">
             <h3>¿Cuál es el nivel de dependencia?</h3>
-            <p class="hint">Selecciona la opción que mejor describa la autonomía diaria de tu familiar.</p>
+            <p class="hint">Selecciona la opción que mejor describa la autonomía diaria de la persona mayor.</p>
           </div>
           <div class="seg seg-3">
             <label><input type="radio" name="dep" value="0"><span><b>Autovalente</b><small>Realiza actividades por sí mismo/a</small></span></label>
@@ -128,7 +128,7 @@
             <div class="money">
               <input type="text" id="budget" inputmode="numeric" placeholder="Ej. 900.000 (deja en blanco si aún no defines un tope)">
             </div>
-            <div class="sub">Puedes incluir lo que aporta tu familiar (pensión/PGU) más lo que aporta la familia.</div>
+            <div class="sub">Puedes incluir lo que aporta la persona mayor (pensión/PGU) más los aportes de su red de apoyo.</div>
           </div>
 
           <div class="field">
@@ -172,16 +172,16 @@
         </div>
       </section>
 
-      <!--  PLAN DE FINANCIAMIENTO FAMILIAR -->
+      <!-- PLAN DE FINANCIAMIENTO -->
       <section class="card card-financing" id="financiamiento">
         <div class="card-head">
           <div class="head-row">
             <div>
-              <h2>Plan de financiamiento familiar</h2>
+              <h2>Plan de financiamiento</h2>
             </div>
           
           </div>
-          <p class="hint">Para conversar entre hermanos: cuánto aporta la persona mayor, cuánto pone cada familiar y cuántos meses alcanza el ahorro. Nada se guarda ni se envía.</p>
+          <p class="hint">Para organizar con la red de apoyo: cuánto aporta la persona mayor, cuánto pone cada integrante y cuántos meses alcanza el ahorro. Nada se guarda ni se envía.</p>
         </div>
 
         <div class="funding-grid">
@@ -189,13 +189,13 @@
             <div class="field" id="w-plan" style="margin-top:0">
               <div class="lab">Escenario base para planificar</div>
               <div class="seg">
-                <label><input type="radio" name="plan" value="res" checked><span><b>Residencia</b></span></label>
-                <label><input type="radio" name="plan" value="casa"><span><b>Cuidado en casa</b></span></label>
+                <label><input type="radio" name="plan" value="res" checked><span><b>Residencias</b></span></label>
+                <label><input type="radio" name="plan" value="casa"><span><b>Cuidado a Domicilio</b></span></label>
               </div>
             </div>
 
             <div class="field">
-              <div class="lab">Ingresos mensuales de tu familiar</div>
+              <div class="lab">Ingresos mensuales de la persona mayor</div>
               <div class="row row-3">
                 <div>
                   <label for="pension" class="sub">Pensión (sin PGU)</label>
@@ -222,7 +222,7 @@
             </div>
 
             <div class="field">
-              <div class="lab">Aportes mensuales de cada familiar</div>
+              <div class="lab">Aportes mensuales de la red de apoyo</div>
               <div id="members"></div>
               <div class="actions">
                 <button type="button" class="btn btn-sm" id="addMember">+ Agregar persona</button>
@@ -263,7 +263,7 @@
               </div>
               <div class="sub" id="copyMsg" role="status" aria-live="polite"></div>
               <p class="ref-disclaimer">
-                <strong>* Valores referenciales *</strong> Los montos mostrados son solo de referencia para planificación familiar y no constituyen una cotización formal.
+                <strong>* Valores referenciales *</strong> Los montos mostrados son solo de referencia para planificación y no constituyen una cotización formal.
               </p>
             </div>
           </div>
@@ -301,9 +301,9 @@
     </div>
   </main>
 
-  <script defer src="js/data.js?v=25"></script>
-  <script defer src="js/residences.js?v=25"></script>
-  <script defer src="js/calculator.js?v=25"></script>
-  <script defer src="js/app.js?v=25"></script>
+  <script defer src="js/data.js?v=26"></script>
+  <script defer src="js/residences.js?v=26"></script>
+  <script defer src="js/calculator.js?v=26"></script>
+  <script defer src="js/app.js?v=26"></script>
 </body>
 </html>

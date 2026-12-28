@@ -78,7 +78,7 @@
       var safeName = String(m.name || '').replace(/"/g, '&quot;');
       var amtStr = m.amt ? m.amt.toLocaleString('es-CL') : '0';
       html += '<div class="member">'
-        + '<input type="text" class="m-name" data-i="' + i + '" id="mn-' + i + '" placeholder="Familiar ' + (i + 1) + '" aria-label="Nombre de la persona ' + (i + 1) + '" value="' + safeName + '">'
+        + '<input type="text" class="m-name" data-i="' + i + '" id="mn-' + i + '" placeholder="Persona ' + (i + 1) + '" aria-label="Nombre de la persona ' + (i + 1) + '" value="' + safeName + '">'
         + '<div class="money"><input type="text" class="m-amt" data-i="' + i + '" id="ma-' + i + '" inputmode="numeric" aria-label="Aporte mensual de la persona ' + (i + 1) + '" value="' + amtStr + '"></div>'
         + '<button type="button" class="btn btn-ghost x" data-del="' + i + '" aria-label="Quitar a la persona ' + (i + 1) + '">✕</button>'
         + '</div>';
@@ -253,7 +253,7 @@
         + '<p class="opt-desc">' + desc + '</p>'
         + '</div>'
         + '<div class="opt-divider">'
-        + '<div class="opt-net-label">Menos lo que recibe tu familiar al mes (' + Calc.clp(funding.income) + '), la familia tendría que cubrir:</div>'
+        + '<div class="opt-net-label">Menos lo que recibe la persona mayor al mes (' + Calc.clp(funding.income) + '), quedaría por cubrir:</div>'
         + '<div class="opt-net-val">' + netPrice + '</div>'
         + '<div class="opt-ref">* Valores referenciales. No es una cotización formal *</div>'
         + '<div class="opt-links">'
@@ -406,9 +406,9 @@
       + '<span class="kv-featured-label">* Costo mensual (' + (planKey === 'res' ? 'residencia' : 'cuidado a domicilio') + ') *</span>'
       + '<b class="kv-featured-val">' + (hasResult ? Calc.clp(plan.mid) : '—') + '</b>'
       + '</div>'
-      + '<div class="kv"><span>Ingresos de tu familiar</span><b>− ' + Calc.clp(funding.income) + '</b></div>'
+      + '<div class="kv"><span>Ingresos de la persona mayor</span><b>− ' + Calc.clp(funding.income) + '</b></div>'
       + '<div class="kv"><span>Queda por cubrir</span><b>' + (hasResult ? Calc.clp(funding.gap) : '—') + '</b></div>'
-      + '<div class="kv"><span>Aportes de la familia</span><b>− ' + Calc.clp(funding.famSum) + '</b></div>'
+      + '<div class="kv"><span>Aportes de la red de apoyo</span><b>− ' + Calc.clp(funding.famSum) + '</b></div>'
       + '<div class="kv"><span>' + (hasResult ? (funding.remaining > 0 ? 'Falta cada mes' : 'Cubierto, sobran') : 'Saldo mensual') + '</span><b>' + (hasResult ? Calc.clp(Math.abs(funding.remaining)) : '—') + '</b></div>'
       + '<div class="kv"><span>Total anual por cubrir</span><b>' + (hasResult ? Calc.clp(funding.annualGap) : '—') + '</b></div>';
     $('r-fund').innerHTML = fundHtml;
@@ -420,11 +420,11 @@
       st.className = 'status info';
       runwayWrap.hidden = true;
     } else if (funding.gap === 0) {
-      st.textContent = 'Los ingresos de tu familiar cubren el costo estimado.';
+      st.textContent = 'Los ingresos de la persona mayor cubren el costo estimado.';
       st.className = 'status ok';
       runwayWrap.hidden = true;
     } else if (funding.remaining <= 0) {
-      st.textContent = 'El aporte familiar cubre lo que falta cada mes.';
+      st.textContent = 'Los aportes de la red de apoyo cubren lo que falta cada mes.';
       st.className = 'status ok';
       runwayWrap.hidden = true;
     } else if (s.ahorro > 0) {
