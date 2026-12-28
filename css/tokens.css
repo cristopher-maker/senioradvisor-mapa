@@ -1,0 +1,57 @@
+/* ==========================================================================
+   SeniorAdvisor · Design Tokens (Estética oficial senioradvisor.cl)
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+
+  /* Superficies */
+  --bg-page: #62EEFB;
+  --surface: #FFFFFF;
+  --surface-soft: #F4F7FA;
+  --surface-muted: #E6EEF5;
+  --surface-dark: #2D3748;
+  --surface-dark-2: #374357;
+
+  /* Texto */
+  --fg: #263242;
+  --fg-secondary: #4A5568;
+  --fg-muted: #5F6E80;
+  --fg-on-dark: #FFFFFF;
+  --fg-on-dark-muted: #CBD5E1;
+
+  /* Marca SeniorAdvisor */
+  --brand: #00E5FF;
+  --brand-hover: #00CFE8;
+  --brand-ink: #1A2633;
+  --accent: #0B7A8C;
+  --accent-soft: #E0FBFF;
+
+  /* Bordes */
+  --border: #E2E8F0;
+  --border-strong: #94A3B8;
+
+  /* Estados semánticos */
+  --good: #156D3F;
+  --good-bg: #E8F8EF;
+  --warn: #9A5600;
+  --warn-bg: #FFF5E6;
+  --info: #0B5E73;
+  --info-bg: #E6F7FA;
+
+  /* Sombras */
+  --shadow-sm: 0 4px 14px rgba(23, 43, 77, 0.08);
+  --shadow-md: 0 8px 24px rgba(23, 43, 77, 0.12);
+  --shadow-lg: 0 14px 36px rgba(23, 43, 77, 0.16);
+
+  /* Tipografía */
+  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-body: 'Inter', system-ui, -apple-system, sans-serif;
+
+  /* Radios y espaciado */
+  --radius-sm: 10px;
+  --radius-md: 14px;
+  --radius-lg: 18px;
+  --radius-pill: 999px;
+  --container: 1280px;
+}

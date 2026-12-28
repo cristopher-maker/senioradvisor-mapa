@@ -1,0 +1,310 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Cotizador SeniorAdvisor · Residencias vs Cuidado en Casa</title>
+  <meta name="description" content="Calcula y compara el costo mensual de una residencia para adultos mayores frente al cuidado en casa en Chile, descontando pensión, PGU y aportes familiares.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap">
+  <link rel="stylesheet" href="css/tokens.css?v=22">
+  <link rel="stylesheet" href="css/styles.css?v=22">
+</head>
+<body>
+  <section class="hero">
+    <div class="container hero-inner">
+      <div class="eyebrow-pill">Planificador familiar de costos · Chile</div>
+      <h1>¿Cuánto cuesta el cuidado de tu familiar?</h1>
+      <p class="hero-lead">
+        Estima el costo de una residencia o de cuidado en casa, descuenta la pensión o PGU y organiza cuánto aporta cada familiar.
+      </p>
+    </div>
+  </section>
+
+  <main class="container main-wrap">
+    <div class="main-stack">
+      <!--COTIZADOR -->
+      <section class="card card-estimate">
+        <div class="estimate-header">
+          <div>
+            <h2>¿Cuánto podría costar?</h2>
+            <p class="hint">Responde paso a paso para obtener una estimación referencial personalizada (no es una cotización).</p>
+          </div>
+          <span class="step-counter" id="step-counter">Paso 1 de 5</span>
+        </div>
+
+        <div class="wizard-progress" aria-hidden="true">
+          <div class="wizard-progress-fill" id="wizard-progress-fill" style="width:20%"></div>
+        </div>
+
+        <ol class="mini-stepper no-print" id="completed-trail" aria-label="Resumen de tus respuestas" hidden></ol>
+
+        <!-- PASO 1: Servicio (solo residencia o solo cuidado en casa) -->
+        <div class="wiz-pane" data-step-panel="1">
+          <div class="wiz-question">
+            <h3>¿Qué servicio necesitas estimar?</h3>
+            <p class="hint">Elige una opción para personalizar las siguientes preguntas.</p>
+          </div>
+          <div class="choice-grid-2" id="g-mode">
+            <label class="choice-card">
+              <input type="radio" name="mode" value="res" checked>
+              <span class="choice-body">
+                <span class="choice-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/><path d="M9.5 20v-6h5v6"/></svg>
+                </span>
+                <b>Solo residencia</b>
+                <small>Estadía mensual con apoyo y cuidados en un establecimiento</small>
+              </span>
+            </label>
+            <label class="choice-card">
+              <input type="radio" name="mode" value="casa">
+              <span class="choice-body">
+                <span class="choice-icon" aria-hidden="true">
+                  <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s-7-4.5-7-10a4 4 0 0 1 7-2.6A4 4 0 0 1 19 11c0 5.5-7 10-7 10Z"/></svg>
+                </span>
+                <b>Solo cuidado en casa</b>
+                <small>Cuidadora a domicilio por horas, noche o cama adentro</small>
+              </span>
+            </label>
+          </div>
+
+          <div class="step-nav no-print">
+            <span></span>
+            <button type="button" class="btn btn-primary" data-next="2">Siguiente: dependencia →</button>
+          </div>
+        </div>
+
+        <!-- PASO 2: Nivel de dependencia -->
+        <div class="wiz-pane" data-step-panel="2" hidden>
+          <div class="wiz-question">
+            <h3>¿Cuál es el nivel de dependencia?</h3>
+            <p class="hint">Selecciona la opción que mejor describa la autonomía diaria de tu familiar.</p>
+          </div>
+          <div class="seg seg-3">
+            <label><input type="radio" name="dep" value="0"><span><b>Autovalente</b><small>Realiza actividades por sí mismo/a</small></span></label>
+            <label><input type="radio" name="dep" value="1" checked><span><b>Semivalente</b><small>Necesita apoyo en algunas actividades diarias</small></span></label>
+            <label><input type="radio" name="dep" value="2"><span><b>Severa / Total</b><small>Supervisión o asistencia constante</small></span></label>
+          </div>
+
+          <div class="step-nav no-print">
+            <button type="button" class="btn btn-ghost" data-prev="1">← Volver</button>
+            <button type="button" class="btn btn-primary" data-next="3">Siguiente: región y comuna →</button>
+          </div>
+        </div>
+
+        <!-- PASO 3: Región y comuna -->
+        <div class="wiz-pane" data-step-panel="3" hidden>
+          <div class="wiz-question">
+            <h3>¿En qué región y comuna?</h3>
+            <p class="hint">Ajustamos los valores referenciales según la ubicación seleccionada.</p>
+          </div>
+          <div class="row">
+            <div class="field" style="margin-top:0">
+              <label for="region">Región</label>
+              <select id="region" class="select-input"></select>
+            </div>
+            <div class="field" style="margin-top:0">
+              <label for="comuna">Comuna</label>
+              <select id="comuna" class="select-input"></select>
+            </div>
+          </div>
+
+          <div class="step-nav no-print">
+            <button type="button" class="btn btn-ghost" data-prev="2">← Volver</button>
+            <button type="button" class="btn btn-primary" data-next="4">Siguiente: presupuesto →</button>
+          </div>
+        </div>
+
+        <!-- PASO 4: Presupuesto mensual disponible -->
+        <div class="wiz-pane" data-step-panel="4" hidden>
+          <div class="wiz-question">
+            <h3>¿Cuál es tu presupuesto mensual disponible?</h3>
+            <p class="hint">Usaremos este monto junto a tu ubicación para mostrarte recomendaciones acordes a tu bolsillo (opcional).</p>
+          </div>
+
+          <div class="field" style="margin-top:0">
+            <label for="budget">Monto máximo mensual que puedes destinar</label>
+            <div class="money">
+              <input type="text" id="budget" inputmode="numeric" placeholder="Ej. 900.000 (deja en blanco si aún no defines un tope)">
+            </div>
+            <div class="sub">Puedes incluir lo que aporta tu familiar (pensión/PGU) más lo que aporta la familia.</div>
+          </div>
+
+          <div class="field">
+            <div class="lab" style="font-size:0.86rem;color:var(--fg-secondary)">Montos frecuentes</div>
+            <div class="budget-chips">
+              <button type="button" class="budget-chip" data-budget="600000">$600.000</button>
+              <button type="button" class="budget-chip" data-budget="900000">$900.000</button>
+              <button type="button" class="budget-chip" data-budget="1200000">$1.200.000</button>
+              <button type="button" class="budget-chip" data-budget="1600000">$1.600.000</button>
+            </div>
+          </div>
+
+          <div class="step-nav no-print">
+            <button type="button" class="btn btn-ghost" data-prev="3">← Volver</button>
+            <button type="button" class="btn btn-primary" data-next="5">Ver estimación y recomendaciones →</button>
+          </div>
+        </div>
+
+        <!-- PASO 5: RESULTADO ESTIMADO Y RECOMENDACIONES -->
+        <div class="wiz-pane" data-step-panel="5" hidden aria-live="polite">
+          <div class="results-head">
+            <div>
+              <div class="step-badge" id="r-eyebrow">Costo mensual estimado</div>
+              <p class="hint" id="r-range" style="margin:0;color:var(--fg);font-weight:600"></p>
+            </div>
+            <div class="diff-pill" id="r-diff" hidden></div>
+          </div>
+
+          <div class="compare-grid-2col" id="r-opts"></div>
+
+          <div class="budget-box" id="r-budget-box" hidden></div>
+
+          <div class="compare-tip" id="r-tip">
+            <strong>Ojo al comparar:</strong> al cuidado en casa hay que sumarle alimentación, cuentas básicas del hogar y reemplazos en feriados o licencias.
+          </div>
+
+          <div class="step-nav no-print">
+            <button type="button" class="btn btn-ghost" data-prev="4">← Volver</button>
+            <a href="#financiamiento" class="btn btn-primary">Planificar financiamiento abajo ↓</a>
+          </div>
+        </div>
+      </section>
+
+      <!--  PLAN DE FINANCIAMIENTO FAMILIAR -->
+      <section class="card card-financing" id="financiamiento">
+        <div class="card-head">
+          <div class="head-row">
+            <div>
+              <span class="step-badge">Planificación familiar</span>
+              <h2>Plan de financiamiento familiar</h2>
+            </div>
+          
+          </div>
+          <p class="hint">Para conversar entre hermanos: cuánto aporta la persona mayor, cuánto pone cada familiar y cuántos meses alcanza el ahorro. Nada se guarda ni se envía.</p>
+        </div>
+
+        <div class="funding-grid">
+          <div class="funding-inputs">
+            <div class="field" id="w-plan" style="margin-top:0">
+              <div class="lab">Escenario base para planificar</div>
+              <div class="seg">
+                <label><input type="radio" name="plan" value="res" checked><span><b>Residencia</b></span></label>
+                <label><input type="radio" name="plan" value="casa"><span><b>Cuidado en casa</b></span></label>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="lab">Ingresos mensuales de tu familiar</div>
+              <div class="row row-3">
+                <div>
+                  <label for="pension" class="sub">Pensión (sin PGU)</label>
+                  <div class="money"><input type="text" id="pension" inputmode="numeric" value="0"></div>
+                </div>
+                <div>
+                  <label for="otros" class="sub">Subsidio u otro</label>
+                  <div class="money"><input type="text" id="otros" inputmode="numeric" value="0"></div>
+                </div>
+                <div>
+                  <label for="arriendo" class="sub">Arriendo líquido</label>
+                  <div class="money"><input type="text" id="arriendo" inputmode="numeric" value="0"></div>
+                </div>
+              </div>
+              <label class="inline-check">
+                <input type="checkbox" id="pgu" checked>
+                <span>Recibe la <b>Pensión Garantizada Universal (PGU)</b></span>
+              </label>
+              <div class="sub pgu-row">
+                Monto PGU aplicado:
+                <span class="money inline-money"><input type="text" id="pguAmt" inputmode="numeric" value="231.732"></span>
+                <a href="https://www.chileatiende.gob.cl" target="_blank" rel="noopener">Verificar en ChileAtiende</a>
+              </div>
+            </div>
+
+            <div class="field">
+              <div class="lab">Aportes mensuales de cada familiar</div>
+              <div id="members"></div>
+              <div class="actions">
+                <button type="button" class="btn btn-sm" id="addMember">+ Agregar persona</button>
+                <button type="button" class="btn btn-sm btn-ghost" id="splitEq">Repartir en partes iguales</button>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="ahorro">Ahorro disponible para cubrir diferencias</label>
+              <div class="money"><input type="text" id="ahorro" inputmode="numeric" value="0"></div>
+              <div class="sub">Calculamos automáticamente para cuántos meses alcanza si queda un saldo pendiente.</div>
+            </div>
+          </div>
+
+          <div class="funding-summary">
+            <div class="funding-box">
+              <h3>Quién cubre cuánto al mes</h3>
+              <div id="r-fund"></div>
+              <div class="status" id="r-status"></div>
+
+              <div class="runway-wrap" id="r-runway-wrap" hidden>
+                <div class="runway-head">
+                  <span>Respaldo con ahorro</span>
+                  <b id="r-runway-label"></b>
+                </div>
+                <div class="runway-track" aria-hidden="true">
+                  <div class="runway-fill" id="r-runway-fill"></div>
+                </div>
+              </div>
+
+              <div class="actions actions-stack no-print" style="margin-top:16px">
+                <a class="btn btn-primary btn-block" id="wa" href="#" target="_blank" rel="noopener">Hablar con SeniorAdvisor por WhatsApp</a>
+                <div class="actions-pair">
+                  <button type="button" class="btn btn-sm" id="copy">Copiar resumen</button>
+                  <button type="button" class="btn btn-sm btn-ghost" id="printPdf">Imprimir / PDF</button>
+                </div>
+                <button type="button" class="btn btn-sm btn-ghost" id="resetAll">Reiniciar todo</button>
+              </div>
+              <div class="sub" id="copyMsg" role="status" aria-live="polite"></div>
+              <p class="ref-disclaimer">
+                <strong>* Valores referenciales *</strong> Los montos mostrados son solo de referencia para planificación familiar y no constituyen una cotización formal.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- SUPUESTOS -->
+      <section class="card assumptions-card" id="supuestos">
+        <details id="assume-details">
+          <summary>Ver de dónde salen estos números (supuestos de la estimación)</summary>
+          <div class="scroll">
+            <table>
+              <thead>
+                <tr>
+                  <th>Dependencia</th>
+                  <th>Residencia / mes</th>
+                  <th>Cuidadora / h</th>
+                  <th>Cama adentro</th>
+                </tr>
+              </thead>
+              <tbody id="assume"></tbody>
+            </table>
+          </div>
+          <p class="note">
+            Valores base para RM sin adicionales. Habitación individual suma 35%. Los valores se ajustan según la región y comuna elegida. Rango referencial −15% / +20%.
+          </p>
+        </details>
+      </section>
+
+      <!-- PREGUNTAS FRECUENTES -->
+      <section class="faq-section card no-print">
+        <h2>Preguntas frecuentes</h2>
+        <div class="faq-list" id="faq-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <script defer src="js/data.js?v=22"></script>
+  <script defer src="js/residences.js?v=22"></script>
+  <script defer src="js/calculator.js?v=22"></script>
+  <script defer src="js/app.js?v=22"></script>
+</body>
+</html>
